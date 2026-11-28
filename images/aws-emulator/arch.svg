@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Noto Sans CJK JP, sans-serif">
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <!-- EC2 枠 -->
+  <rect x="30" y="40" width="640" height="440" rx="10" fill="#f6f7f9" stroke="#c9ced6" stroke-width="2"/>
+  <text x="50" y="76" font-size="22" fill="#191919" font-weight="700">EC2（Amazon Linux 2023）</text>
+  <!-- スクリプト -->
+  <rect x="60" y="110" width="270" height="160" rx="8" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <text x="80" y="148" font-size="21" fill="#191919" font-weight="700">検証スクリプト</text>
+  <text x="80" y="180" font-size="18" fill="#444">Python（boto3）</text>
+  <text x="80" y="210" font-size="18" fill="#444">API を呼ぶ → 結果を確かめる</text>
+  <text x="80" y="240" font-size="18" fill="#444">160 項目 × 9 シナリオ</text>
+  <!-- エミュレータ -->
+  <rect x="400" y="110" width="240" height="160" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+  <text x="420" y="148" font-size="21" fill="#191919" font-weight="700">aws-emulator</text>
+  <text x="420" y="180" font-size="18" fill="#444">127.0.0.1:9297</text>
+  <text x="420" y="210" font-size="18" fill="#444">v1.0.815</text>
+  <text x="420" y="240" font-size="18" fill="#444">データはメモリの中だけ</text>
+  <!-- 矢印 スクリプト→エミュレータ -->
+  <line x1="330" y1="175" x2="392" y2="175" stroke="#257de0" stroke-width="3"/>
+  <polygon points="392,167 404,175 392,183" fill="#257de0"/>
+  <text x="300" y="300" font-size="17" fill="#257de0">TARGET=emulator</text>
+  <text x="300" y="324" font-size="15" fill="#666">AWS_ENDPOINT_URL を設定</text>
+  <!-- 結果 -->
+  <rect x="60" y="340" width="580" height="110" rx="8" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <text x="80" y="378" font-size="21" fill="#191919" font-weight="700">結果を並べる（probe.compare）</text>
+  <text x="80" y="410" font-size="18" fill="#444">emulator.json と aws.json を項目ごとに比べ、</text>
+  <text x="80" y="436" font-size="18" fill="#444">本物を正解に「同じ／気づける差／気づけない差」に分ける</text>
+  <line x1="195" y1="270" x2="195" y2="332" stroke="#191919" stroke-width="2.5"/>
+  <polygon points="187,332 195,344 203,332" fill="#191919"/>
+  <!-- 本物の AWS -->
+  <rect x="760" y="110" width="410" height="160" rx="10" fill="#ffffff" stroke="#e86a17" stroke-width="2.5"/>
+  <text x="780" y="148" font-size="21" fill="#191919" font-weight="700">本物の AWS（東京リージョン）</text>
+  <text x="780" y="182" font-size="18" fill="#444">Kinesis / Firehose / Glue / Athena</text>
+  <text x="780" y="210" font-size="18" fill="#444">S3 Tables / EMR Serverless</text>
+  <text x="780" y="238" font-size="18" fill="#444">Redshift Data / IAM・STS / S3</text>
+  <!-- 矢印 スクリプト→本物 (下を回る) -->
+  <polyline points="330,140 360,140 360,90 700,90 700,150 752,150" fill="none" stroke="#e86a17" stroke-width="3"/>
+  <polygon points="752,142 764,150 752,158" fill="#e86a17"/>
+  <text x="712" y="300" font-size="17" fill="#e86a17">TARGET=aws</text>
+  <text x="712" y="324" font-size="15" fill="#666">エミュレータ用の変数を外すだけ</text>
+  <text x="712" y="348" font-size="15" fill="#666">（コードは 1 文字も変えない）</text>
+</svg>
