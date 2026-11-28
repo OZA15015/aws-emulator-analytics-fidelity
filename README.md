@@ -64,7 +64,7 @@ probe/scenarios/*.py  サービスごとの「作る → 使う → 確かめる
 
 - Python 3.11 以降、`pip install -r requirements.txt`
 - AWS Emulator（Linux は deb / rpm、macOS と Windows は Docker）
-- 本物側を流す場合は、検証用の AWS アカウントと、Python を動かせる EC2（下記のテンプレートで作るか、手持ちのもの）。リージョンは既定で東京（ap-northeast-1）で、`PROBE_REGION` で変えられる。エミュレータは us-east-1 として動く
+- 本物側を流す場合は、検証用の AWS アカウントと、Python を動かせる EC2（下記のテンプレートで作るか、手持ちのもの）。リージョンは既定で東京（ap-northeast-1）で、`PROBE_REGION` で変えられる。エミュレータはどのリージョンも受け付けるが、リソースをリージョンで分けないので us-east-1 に固定している
 
 ## エミュレータで流す
 

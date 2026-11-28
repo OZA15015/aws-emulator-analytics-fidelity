@@ -22,7 +22,7 @@
 - [OZA15015/aws-emulator-analytics-fidelity](https://github.com/OZA15015/aws-emulator-analytics-fidelity)
 
 :::message
-2026年11月29日に、同じ EC2 から同じスクリプトを、AWS Emulator（v1.0.815）と本物の AWS（東京リージョン）に流しました。判定は**本物の結果を正解**にしています。エミュレータは us-east-1 として動くのでリージョンは違いますが、比べているのは動きと結果です。
+2026年11月29日に、同じ EC2 から同じスクリプトを、AWS Emulator（v1.0.815）と本物の AWS（東京リージョン）に流しました。判定は**本物の結果を正解**にしています。エミュレータ側はリージョンを us-east-1 にして流したので、本物（東京）とはリージョンが違いますが、比べているのは動きと結果です。
 :::
 
 ## 1. AWS Emulator とは？
@@ -73,10 +73,12 @@ export AWS_ENDPOINT_URL="https://127.0.0.1:9297"                              # 
 export AWS_CONFIG_FILE="$HOME/.aws/emulator/9297/config"
 export AWS_SHARED_CREDENTIALS_FILE="$HOME/.aws/emulator/9297/emulator_credentials"
 export AWS_CA_BUNDLE="$HOME/.aws/emulator/9297/ca.pem"                         # エミュレータの証明書を信頼する
-export AWS_REGION=us-east-1                                                   # エミュレータは us-east-1 として動く
+export AWS_REGION=us-east-1                                                   # 1 つのリージョンに固定する（下で説明）
 ```
 
 本物の認証情報を最初に外しているのは、設定を間違えたときに、本物の AWS に飛んでしまわないようにするためです。
+
+リージョンは、エミュレータはどれでも受け付けます。ただ、リージョンごとにリソースを分けないので、ユーザーガイドでは1つのリージョンに固定して使うように書かれています[^guide]。今回は us-east-1 にしました。なお、AWS がエミュレータの動きを本物と照らしているのはオレゴン（us-west-2）で、リージョンごとのサービスや機能の違いは反映されないとのことです。
 
 ポイントは、**コードの側は何も変えない**ことです。boto3 のクライアントは、エンドポイントを指定せずに作っています。
 

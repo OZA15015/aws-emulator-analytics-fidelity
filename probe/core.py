@@ -20,7 +20,8 @@ from botocore.config import Config
 from botocore.exceptions import ClientError, EndpointConnectionError, ReadTimeoutError
 
 TARGET = os.environ.get("TARGET", "emulator")
-# AWS Emulator は us-east-1 として動く。本物側は AWS_REGION で選べる（env-aws.sh の既定は東京）
+# エミュレータはどのリージョンも受け付けるが、リージョンごとにリソースを分けないので us-east-1 に固定する。
+# 本物側は AWS_REGION で選べる（env-aws.sh の既定は東京）
 REGION = "us-east-1" if TARGET == "emulator" else os.environ.get("AWS_REGION", "us-east-1")
 
 # 応答の中で、比べても意味がない（毎回変わる）キー
