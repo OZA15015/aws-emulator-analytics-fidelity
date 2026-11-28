@@ -57,8 +57,6 @@ def client(service: str):
     return boto3.client(service, config=Config(region_name=REGION, retries={"max_attempts": 1}))
 ```
 
-リージョンは、エミュレータはどれでも受け付けますが、リソースをリージョンで分けないので1つに固定して使うよう案内されています[^guide]。
-
 全シナリオは、エミュレータで約5分、本物では約23分で流れました。
 
 ```bash
