@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest tests            # プローブの単体テスト（AWS にもエミュレータにもつながない）
+      - run: python -m pytest examples         # エミュレータが要るテストは自動でスキップされる
+      - run: python scripts/check_article.py   # 記事と README の数字が results/ と合っているか

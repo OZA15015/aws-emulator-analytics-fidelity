@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  aws-emulator-analytics-fidelity を本物の AWS に対して流すための EC2（Amazon Linux 2023）。
+  接続は Session Manager のみ（キーペアなし、インバウンドなし）。
+  検証用アカウント専用。シナリオが IAM ロールの作成と PassRole を行うため、AdministratorAccess を付けている。
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: インターネットに出られる VPC（デフォルト VPC で可）
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: パブリック IP が付くサブネット（Session Manager と dnf / pip / git の通信に使う）
+  InstanceType:
+    Type: String
+    Default: t3.medium
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  RepoUrl:
+    Type: String
+    Default: ""
+    Description: コードの Git リポジトリ（空なら clone しない）
+
+Conditions:
+  HasRepo: !Not [!Equals [!Ref RepoUrl, ""]]
+
+Resources:
+  RunnerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+        - arn:aws:iam::aws:policy/AdministratorAccess
+
+  RunnerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref RunnerRole]
+
+  RunnerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: probe runner (no inbound, Session Manager only)
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: "-1"
+          CidrIp: 0.0.0.0/0
+
+  Runner:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref RunnerProfile
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          SubnetId: !Ref SubnetId
+          AssociatePublicIpAddress: true
+          GroupSet: [!GetAtt RunnerSecurityGroup.GroupId]
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeSize: 20, VolumeType: gp3, Encrypted: true }
+      Tags:
+        - Key: Name
+          Value: probe-runner
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            set -eux
+            dnf install -y python3.11 python3.11-pip git tmux
+            # Session Manager の ssm-user は最初の接続で作られるため、/opt に置いて誰でも書けるようにする
+            if [ -n "${Repo}" ]; then
+              git clone "${Repo}" /opt/aws-emulator-analytics-fidelity
+              cd /opt/aws-emulator-analytics-fidelity
+              python3.11 -m venv .venv
+              .venv/bin/pip install -r requirements.txt
+              chmod -R a+rwX /opt/aws-emulator-analytics-fidelity
+            fi
+          - Repo: !If [HasRepo, !Ref RepoUrl, ""]
+
+Outputs:
+  InstanceId:
+    Value: !Ref Runner
+  Connect:
+    Value: !Sub "aws ssm start-session --target ${Runner} --region ${AWS::Region}"

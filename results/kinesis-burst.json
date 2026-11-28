@@ -1,0 +1,220 @@
+{
+  "region": "ap-northeast-1",
+  "write": [
+    {
+      "second": 0,
+      "accepted": 14733,
+      "throttled": 63767
+    },
+    {
+      "second": 1,
+      "accepted": 0,
+      "throttled": 96500
+    },
+    {
+      "second": 2,
+      "accepted": 0,
+      "throttled": 97000
+    },
+    {
+      "second": 3,
+      "accepted": 0,
+      "throttled": 97500
+    },
+    {
+      "second": 4,
+      "accepted": 2537,
+      "throttled": 93963
+    },
+    {
+      "second": 5,
+      "accepted": 1280,
+      "throttled": 95720
+    },
+    {
+      "second": 6,
+      "accepted": 0,
+      "throttled": 95500
+    },
+    {
+      "second": 7,
+      "accepted": 6448,
+      "throttled": 88552
+    },
+    {
+      "second": 8,
+      "accepted": 830,
+      "throttled": 95170
+    },
+    {
+      "second": 9,
+      "accepted": 667,
+      "throttled": 96833
+    },
+    {
+      "second": 10,
+      "accepted": 0,
+      "throttled": 95500
+    },
+    {
+      "second": 11,
+      "accepted": 0,
+      "throttled": 97000
+    },
+    {
+      "second": 12,
+      "accepted": 0,
+      "throttled": 96500
+    },
+    {
+      "second": 13,
+      "accepted": 0,
+      "throttled": 97500
+    },
+    {
+      "second": 14,
+      "accepted": 500,
+      "throttled": 95500
+    },
+    {
+      "second": 15,
+      "accepted": 13392,
+      "throttled": 82608
+    },
+    {
+      "second": 16,
+      "accepted": 0,
+      "throttled": 96000
+    },
+    {
+      "second": 17,
+      "accepted": 0,
+      "throttled": 97000
+    },
+    {
+      "second": 18,
+      "accepted": 0,
+      "throttled": 94500
+    },
+    {
+      "second": 19,
+      "accepted": 499,
+      "throttled": 96001
+    },
+    {
+      "second": 20,
+      "accepted": 0,
+      "throttled": 96000
+    },
+    {
+      "second": 21,
+      "accepted": 0,
+      "throttled": 97500
+    },
+    {
+      "second": 22,
+      "accepted": 0,
+      "throttled": 95500
+    },
+    {
+      "second": 23,
+      "accepted": 0,
+      "throttled": 97000
+    },
+    {
+      "second": 24,
+      "accepted": 0,
+      "throttled": 96000
+    },
+    {
+      "second": 25,
+      "accepted": 0,
+      "throttled": 97000
+    },
+    {
+      "second": 26,
+      "accepted": 0,
+      "throttled": 95500
+    },
+    {
+      "second": 27,
+      "accepted": 0,
+      "throttled": 96500
+    },
+    {
+      "second": 28,
+      "accepted": 0,
+      "throttled": 95500
+    },
+    {
+      "second": 29,
+      "accepted": 11818,
+      "throttled": 85182
+    }
+  ],
+  "read": [
+    {
+      "second": 0,
+      "ok": 139,
+      "throttled": 3,
+      "error": 0
+    },
+    {
+      "second": 1,
+      "ok": 26,
+      "throttled": 8,
+      "error": 0
+    },
+    {
+      "second": 2,
+      "ok": 13,
+      "throttled": 14,
+      "error": 0
+    },
+    {
+      "second": 3,
+      "ok": 15,
+      "throttled": 5,
+      "error": 0
+    },
+    {
+      "second": 4,
+      "ok": 22,
+      "throttled": 6,
+      "error": 0
+    },
+    {
+      "second": 5,
+      "ok": 22,
+      "throttled": 10,
+      "error": 0
+    },
+    {
+      "second": 6,
+      "ok": 14,
+      "throttled": 12,
+      "error": 0
+    },
+    {
+      "second": 7,
+      "ok": 12,
+      "throttled": 9,
+      "error": 0
+    },
+    {
+      "second": 8,
+      "ok": 20,
+      "throttled": 5,
+      "error": 0
+    },
+    {
+      "second": 9,
+      "ok": 22,
+      "throttled": 9,
+      "error": 0
+    }
+  ],
+  "writers": 8,
+  "batch": 500,
+  "readers": 10
+}
