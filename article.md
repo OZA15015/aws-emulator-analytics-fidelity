@@ -38,7 +38,18 @@ aws-emulator -v                      # Version: 1.0.815
 aws-emulator --telemetry off &       # 127.0.0.1:9297 で起動
 ```
 
-起動すると `~/.aws/emulator/9297/` に設定、ダミーの認証情報、証明書ができるので、環境変数で指すだけで接続先が切り替わります（`scripts/env-emulator.sh`）。
+起動すると、`~/.aws/emulator/9297/` に設定ファイル、ダミーの認証情報、証明書ができます。設定ファイル（`config`）の中身はこれだけでした。
+
+```ini
+[default]
+region = us-east-1
+endpoint_url = https://127.0.0.1:9297
+ca_bundle = /home/ec2-user/.aws/emulator/9297/ca.pem
+s3 =
+  signature_version = s3v4
+```
+
+送り先（`endpoint_url`）とエミュレータの証明書（`ca_bundle`）が入っているので、このファイルと認証情報のファイルを環境変数で指すだけで、AWS CLI や boto3 の送り先がエミュレータに切り替わります。今回のスクリプト（`scripts/env-emulator.sh`）では、念のため送り先と証明書も環境変数で指定しています。
 
 ```bash
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE   # 間違って本物に飛ばないように
